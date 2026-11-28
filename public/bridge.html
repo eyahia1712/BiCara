@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiCara Live</title>
+  <meta name="theme-color" content="#faf9f5" />
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cam { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4; max-height: 70vh; margin: 0 auto; width: 100%; display: grid; place-items: center; }
+    .cam img { width: 100%; height: 100%; object-fit: contain; }
+    .cam img.r90 { transform: rotate(90deg) scale(1.33); } .cam img.r180 { transform: rotate(180deg); } .cam img.r270 { transform: rotate(270deg) scale(1.33); }
+    .cam .none { position: absolute; color: var(--mute); }
+    .big { font-size: 44px; font-weight: 800; letter-spacing: .5px; min-height: 56px; }
+    .meter { height: 8px; background: #22262b; border-radius: 4px; overflow: hidden; } .meter i { display: block; height: 100%; width: 0; background: var(--teal); }
+    .sentence-line { font-size: 22px; min-height: 32px; }
+    .spoken { font-size: 20px; color: var(--teal); min-height: 28px; }
+    ol { font-size: 13px; max-height: 40vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><a class="logo" href="/bridge.html">BiCara<span class="mark">›</span></a>
+      <span class="micro tag">Live</span></div>
+    <div class="pills"><span class="pill" id="dev">Mosaico…</span><span class="pill" id="status">Engine idle</span></div>
+  </header>
+  <section class="hero dotgrid">
+    <div class="micro">Sign language ⇄ voice · ESP-Mosaico · Agora Conversational AI · Malaysia</div>
+    <h1>Let your hands speak.</h1>
+    <p>Sign to the Mosaico camera and the device says it out loud, in the language you choose. Speak to it, and it shows the signs.</p>
+  </section>
+  <section class="bar">
+    <button id="btn-start" class="primary">Start BiCara</button>
+    <label>Speak signs in <select id="sel-lang"></select></label>
+    <label>Rotate <select id="sel-rot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+    <label>Volume
+      <button id="vol-down" title="Quieter">−</button>
+      <input type="range" id="vol" min="0" max="400" step="10" value="200" style="width:160px" />
+      <button id="vol-up" title="Louder">+</button>
+      <b id="vol-val">200%</b>
+    </label>
+    <label>Mode
+      <select id="sel-mode"><option value="instant">Instant: speak each sign</option><option value="sentence">Sentence: speak after a pause</option></select>
+    </label>
+    <button id="btn-test">Test voice</button>
+    <label class="chk"><input type="checkbox" id="chk-laptop" /> Also play voice on laptop</label>
+    <label class="chk"><input type="checkbox" id="chk-laptopmic" /> Use laptop mic</label>
+    <button id="btn-webcam">Use laptop webcam</button>
+    <video id="webcam" playsinline muted hidden></video>
+  </section>
+  <main class="grid">
+    <section class="panel">
+      <h2>Sign <small>Mosaico camera</small></h2>
+      <div class="cam"><img id="cam" alt="Mosaico camera" /><span class="none" id="cam-none">Waiting for the Mosaico camera…</span></div>
+      <div class="label">Recognised sign</div>
+      <div class="big" id="sign">—</div>
+      <div class="muted" id="sign-hint"></div>
+      <div class="label">Sentence</div>
+      <div class="sentence-line" id="tokens"></div>
+      <div class="label">Spoken by the Mosaico</div>
+      <div class="spoken" id="spoken"></div>
+    </section>
+    <section class="panel">
+      <h2>Speak <small>Mosaico microphone · any language</small></h2>
+      <div class="label">Mosaico microphone</div>
+      <div class="meter"><i id="mic-level"></i></div>
+      <div class="heard-text muted" id="heard">Speak to the Mosaico…</div>
+      <div class="label">Signs shown on the Mosaico</div>
+      <div class="sign-out" id="sign-out"><span class="muted">Signs appear here and on the device screen.</span></div>
+      <div class="label">Everyday signs (no training needed)</div>
+      <div class="muted" id="vocab" style="font-size:13px"></div>
+      <div class="label">Log</div>
+      <ol id="log"></ol>
+    </section>
+  </main>
+  <footer>BiCara · Team The Minions · Physical AI Hackathon Malaysia 2026</footer>
+  <script src="https://cdn.jsdelivr.net/npm/agora-rtc-sdk-ng@4.23.4/AgoraRTC_N-production.js"></script>
+  <script type="module" src="bridge.js"></script>
+</body>
+</html>
