@@ -15,7 +15,7 @@ Let your hands speak.
 | Resource | Link |
 |---|---|
 | 💻 **GitHub Repository** | **[github.com/eyahia1712/BiCara](https://github.com/eyahia1712/BiCara)** |
-| 🎬 **Demo Video** | **[Watch the BiCara demo on YouTube](https://youtu.be/1p45fSXZXKw)** |
+| 🎬 **Demo Video** | **[Watch the BiCara demo on YouTube](https://www.youtube.com/watch?v=EgpPdyGZdf8)** |
 | 🎙️ **Agora Evidence (PDF)** | **[How BiCara uses Agora, with proof](docs/BiCara-Agora-Evidence.pdf)** |
 | 👥 **Team Profile (PDF)** | **[The Minions team profile](docs/BiCara-Team-Profile.pdf)** |
 | 🏗️ **Architecture Overview** | **[See the architecture](#architecture)** |
@@ -266,7 +266,7 @@ cp .env.example .env     # add your Agora App ID + App Certificate
 - [x] Public GitHub repository with README
 - [x] Architecture overview
 - [x] Agora explanation
-- [x] Demo video ([YouTube](https://youtu.be/1p45fSXZXKw))
+- [x] Demo video ([YouTube](https://www.youtube.com/watch?v=EgpPdyGZdf8))
 - [ ] Track selected on the submission platform
 - [x] No API keys or secrets in the repository
 
