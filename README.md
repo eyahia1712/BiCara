@@ -16,7 +16,7 @@ Let your hands speak.
 |---|---|
 | 💻 **GitHub Repository** | **[github.com/eyahia1712/BiCara](https://github.com/eyahia1712/BiCara)** |
 | 🎬 **Demo Video** | **[Watch the 2-minute demo](#)** |
-| 📄 **Proposal (PDF)** | **[BiCara proposal: architecture + Agora evidence](docs/BiCara-Proposal.pdf)** |
+| 🎙️ **Agora Evidence (PDF)** | **[How BiCara uses Agora, with proof](docs/BiCara-Agora-Evidence.pdf)** |
 | 👥 **Team Profile (PDF)** | **[The Minions team profile](docs/BiCara-Team-Profile.pdf)** |
 | 🏗️ **Architecture Overview** | **[See the architecture](#architecture)** |
 | 🎙️ **Agora Explanation** | **[How we use Agora](#agora)** |
@@ -104,29 +104,38 @@ BiCara puts a sign language interpreter in a device that fits in your hand.
 ```mermaid
 flowchart LR
   subgraph Users
-    S["Deaf signer<br/>signs to the camera"]
+    direction TB
+    S["Deaf signer<br/>signs with their hands"]
     H["Hearing person<br/>speaks any language"]
   end
+
   subgraph DEV["ESP-Mosaico device"]
-    CAM["Camera Module<br/>live video over USB"]
-    MIC["Microphone<br/>16 kHz voice"]
+    direction TB
+    CAM["Camera Module<br/>sees the signs"]
+    MIC["Microphone<br/>hears the reply"]
   end
+
   S --> CAM
   H --> MIC
-  CAM --> E1
+
   subgraph E["BiCara engine"]
     direction TB
-    E1["Hand tracking<br/>21 points per hand"] --> E2["Sign recogniser<br/>24 everyday signs"]
-    E2 --> E3["Sign to sentence<br/>instant phrase or LLM sentence"]
-    E3 --> E4["Agora voice engine<br/>RTC channel"]
-    E4 --> E5["Device output<br/>voice, signs, captions"]
+    E1["1 · Camera frames<br/>15 per second over USB"] --> E2["2 · Hand tracking<br/>21 points on each hand"]
+    E2 --> E3["3 · Sign recogniser<br/>24 everyday signs"]
+    E3 --> E4["4 · Sign to words<br/>instant phrase or sentence"]
+    E4 --> E5["5 · Agora voice<br/>speaks in the chosen language"]
+    E5 --> E6["6 · Device output<br/>voice, signs and captions"]
   end
-  V[("Sign vocabulary<br/>24 signs + hints")] --> E2
-  L["Language choice<br/>English, Malay, Mandarin,<br/>Tamil and more"] -.-> E3
-  MIC --> E4
-  E3 -- "say() · think()" --> AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech"]
-  AG -- "voice + sign gloss" --> E4
-  E5 --> OUT["Mosaico speaker + screen<br/>the listener hears the signer,<br/>the signer reads the reply"]
+
+  CAM --> E1
+  MIC --> E5
+  V[("Sign vocabulary<br/>24 signs and hints")] --> E3
+  L["Language choice<br/>English, Malay,<br/>Mandarin, Tamil"] -.-> E4
+  AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech, RTC"]
+  E4 -- "say · think" --> AG
+  AG -- "voice and sign gloss" --> E5
+  E6 --> SPK["Mosaico speaker<br/>the listener hears<br/>the signer"]
+  E6 --> LCD["Mosaico screen<br/>the signer reads<br/>the reply as signs"]
 ```
 
 | Part | What it does |
