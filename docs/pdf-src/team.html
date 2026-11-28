@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BiCara Team Profile</title><link rel="stylesheet" href="doc.css">
+<style>
+.member { background:#fff; border:1px solid var(--line); border-radius:10px; padding:4mm; }
+.mtop { display:flex; gap:10px; align-items:center; margin-bottom:2mm; }
+.av { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font:800 15pt "Archivo"; color:#fff; flex:none; border:3px solid #fff; box-shadow:0 0 0 2px var(--c); background:var(--c); }
+.member h3 { margin:0; font-size:13pt; }
+.member .focus { font-weight:700; font-size:9.5pt; margin:1mm 0; }
+.member ul.dots { font-size:9pt; }
+.dot { color:var(--amber); font-size:12pt; text-align:center; }
+.skill { background:#fff; border:1px solid var(--line); border-radius:10px; padding:3mm; font-size:8.5pt; color:var(--ink2); }
+.skill b { color:var(--ink); font-size:10pt; display:block; margin-bottom:1mm; }
+</style></head>
+<body>
+<section class="page">
+  <div class="head"><div class="brand"><img src="../logo.svg" alt="">BiCara</div><div class="kicker">Physical AI Hackathon 2026 · Team Profile · Social Impact</div></div>
+  <div class="eyebrow">Team profile</div>
+  <h1 class="title" style="font-size:38pt">The Minions</h1>
+  <p class="lead">Four builders behind BiCara, the device that lets your hands speak.</p>
+  <div class="rule"></div>
+
+  <h2><b>1.</b> Team at a glance</h2>
+  <table>
+    <tr><th style="width:28%">Team</th><td><b>The Minions</b> · 4 members</td></tr>
+    <tr><th>Project</th><td><b>BiCara</b> · sign language to speech, and speech to signs, on an ESP-Mosaico</td></tr>
+    <tr><th>Event</th><td>Physical AI Hackathon Malaysia 2026 · Agora × Espressif</td></tr>
+    <tr><th>Track</th><td>Social Impact</td></tr>
+    <tr><th>Repository</th><td class="mono">github.com/eyahia1712/BiCara</td></tr>
+  </table>
+
+  <h2><b>2.</b> Members</h2>
+  <div class="grid2" style="gap:4mm">
+    <div class="member" style="--c:#d9a400"><div class="mtop"><div class="av">EH</div><div><h3>Eya Hia</h3><span class="tagpill" style="background:#d9a400;color:#111">TEAM LEAD</span></div></div>
+      <div class="focus">Lead developer · firmware, AI and Agora</div>
+      <ul class="dots"><li>Built the BiCara firmware: camera, mic, speaker and screen over USB</li><li>Integrated Agora Conversational AI and RTC end to end</li><li>Built the sign recogniser and the BiCara Live page</li></ul>
+      <span class="chip">ESP-IDF</span><span class="chip">Agora</span><span class="chip">Node.js</span><span class="chip">Python</span></div>
+    <div class="member" style="--c:#2b2d31"><div class="mtop"><div class="av">TH</div><div><h3>Thilak</h3><span class="tagpill" style="background:#2b2d31">HARDWARE</span></div></div>
+      <div class="focus">Hardware &amp; device integration</div>
+      <ul class="dots"><li>Set up the ESP-Mosaico and the Camera Module</li><li>Tested power, modules and the USB link on the real device</li><li>Kept the device demo-ready</li></ul>
+      <span class="chip">ESP-Mosaico</span><span class="chip">Camera</span><span class="chip">Testing</span></div>
+    <div class="member" style="--c:#0e7a4b"><div class="mtop"><div class="av">TY</div><div><h3>Thin Yati Oo</h3><span class="tagpill" style="background:#0e7a4b">RESEARCH &amp; UX</span></div></div>
+      <div class="focus">Research, UX &amp; presentation</div>
+      <ul class="dots"><li>Researched the Deaf community and interpreter gap</li><li>Shaped the everyday sign set and hints</li><li>Leads the pitch and the story</li></ul>
+      <span class="chip">Research</span><span class="chip">UX</span><span class="chip">Pitch</span></div>
+    <div class="member" style="--c:#6a4fbf"><div class="mtop"><div class="av">EM</div><div><h3>Elmutaz Hussain</h3><span class="tagpill" style="background:#6a4fbf">AI &amp; DEMO</span></div></div>
+      <div class="focus">AI, testing &amp; demo</div>
+      <ul class="dots"><li>Tested sign recognition and the voice in each language</li><li>Measured speed: 0.68 s from sign to voice</li><li>Records the demo video</li></ul>
+      <span class="chip">Testing</span><span class="chip">MediaPipe</span><span class="chip">Video</span></div>
+  </div>
+  <div class="foot"><span>Physical AI Hackathon Malaysia 2026 · The Minions · Team Profile</span><span>1</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><div class="brand"><img src="../logo.svg" alt="">BiCara</div><div class="kicker">Physical AI Hackathon 2026 · Team Profile · Social Impact</div></div>
+
+  <h2 style="margin-top:0"><b>3.</b> Who built what</h2>
+  <table>
+    <tr><th>Part of BiCara</th><th style="text-align:center">Eya</th><th style="text-align:center">Thilak</th><th style="text-align:center">Thin Yati</th><th style="text-align:center">Elmutaz</th></tr>
+    <tr><td>ESP-Mosaico firmware (camera, audio, screen)</td><td class="dot">●</td><td></td><td></td><td></td></tr>
+    <tr><td>Agora Conversational AI + RTC voice</td><td class="dot">●</td><td></td><td></td><td></td></tr>
+    <tr><td>Device setup, modules and hardware testing</td><td></td><td class="dot">●</td><td></td><td></td></tr>
+    <tr><td>Research, sign vocabulary and UX</td><td></td><td></td><td class="dot">●</td><td></td></tr>
+    <tr><td>Recognition testing, latency and demo video</td><td></td><td></td><td></td><td class="dot">●</td></tr>
+  </table>
+  <p class="micro" style="letter-spacing:.5px;text-transform:none;margin-top:1.5mm">● owner of that part</p>
+
+  <h2><b>4.</b> Skills we bring</h2>
+  <div class="grid4">
+    <div class="skill"><b>📟 Physical AI</b>ESP-IDF firmware, camera, audio and USB on the ESP32-S31</div>
+    <div class="skill"><b>🎙️ Conversational AI</b>Agora agents, LLM prompts, speech in and out, real-time audio</div>
+    <div class="skill"><b>✋ Computer vision</b>Hand tracking and sign recognition without training data</div>
+    <div class="skill"><b>🤝 Accessibility</b>Research with a real user group in mind: Deaf Malaysians</div>
+  </div>
+
+  <h2><b>5.</b> Track record</h2>
+  <table>
+    <tr><th style="width:22%">Project</th><th>What it is</th><th style="width:24%">Result</th></tr>
+    <tr><td><b>Silsilah</b></td><td>Organisation history engine · DevLeague 2026 (Eya, team lead)</td><td><b>1st Runner-Up</b></td></tr>
+    <tr><td><b>Accelerate with AI</b></td><td>AI build challenge with Amazon Quick &amp; AWS · Accelerate with AI Forum 2026 (Eya)</td><td><b>2nd Runner-Up</b></td></tr>
+    <tr><td><b>WattSense</b></td><td>AI energy &amp; carbon platform for SMEs · Earth Day Hackathon 2026 (Eya, team lead)</td><td><b>Top 10</b></td></tr>
+    <tr><td><b>Tveris</b></td><td>Agentic AI that checks shipping documents · HackAI 2026 (The Minions)</td><td>Live prototype</td></tr>
+  </table>
+
+  <h2><b>6.</b> How we work</h2>
+  <ul class="dots">
+    <li><b>One owner per part</b>, reviewed by a second member before it ships</li>
+    <li><b>Real device first:</b> every feature tested on the ESP-Mosaico, not only on a laptop</li>
+    <li><b>Small commits:</b> one change per commit, pushed the same day</li>
+    <li><b>AI tools with human review:</b> AI-assisted code is read and tested by the team before it is committed</li>
+  </ul>
+
+  <div style="position:absolute;left:16mm;right:16mm;bottom:20mm;border-top:1px solid var(--line);padding-top:3mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm">
+    <div><div class="micro">Team lead</div><b>Eya Hia</b> · The Minions</div>
+    <div><div class="micro">Contact</div>eyahia1712@gmail.com</div>
+    <div><div class="micro">Repository</div><span class="mono">github.com/eyahia1712/BiCara</span></div>
+  </div>
+  <div class="foot"><span>Physical AI Hackathon Malaysia 2026 · The Minions · Team Profile</span><span>2</span></div>
+</section>
+</body></html>
