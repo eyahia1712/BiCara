@@ -100,36 +100,31 @@ BiCara puts a sign language interpreter in a device that fits in your hand.
 ## 🏗️ Architecture Overview
 
 ```mermaid
-flowchart TB
-  U(["🧏 Deaf signer  ·  🗣️ Hearing person"])
-
-  subgraph DEV["📟 ESP-Mosaico device"]
-    direction LR
-    CAM["📷 Camera<br/>sees the signs"]
-    MIC["🎙️ Microphone<br/>hears the reply"]
-    LCD["🖥️ Screen<br/>signs + captions"]
-    SPK["🔊 Speaker<br/>says the words"]
+flowchart LR
+  subgraph Users
+    S["Deaf signer<br/>signs to the camera"]
+    H["Hearing person<br/>speaks any language"]
   end
-
-  subgraph HOST["💻 BiCara engine"]
-    direction LR
-    REC["✋ Sign recogniser<br/>24 everyday signs"]
-    ENG["⚡ BiCara server<br/>+ Agora RTC voice"]
+  subgraph DEV["ESP-Mosaico device"]
+    CAM["Camera Module<br/>live video over USB"]
+    MIC["Microphone<br/>16 kHz voice"]
   end
-
-  subgraph AG["🎙️ Agora Conversational AI"]
-    direction LR
-    STT["👂 Speech to text"] --> LLM["🧠 LLM<br/>sentence / sign gloss"] --> TTS["👄 Text to speech"]
+  S --> CAM
+  H --> MIC
+  CAM --> E1
+  subgraph E["BiCara engine"]
+    direction TB
+    E1["Hand tracking<br/>21 points per hand"] --> E2["Sign recogniser<br/>24 everyday signs"]
+    E2 --> E3["Sign to sentence<br/>instant phrase or LLM sentence"]
+    E3 --> E4["Agora voice engine<br/>RTC channel"]
+    E4 --> E5["Device output<br/>voice, signs, captions"]
   end
-
-  U -- "signs / speaks" --> DEV
-  CAM -- "live video" --> REC
-  REC -- "HELLO" --> ENG
-  MIC -- "voice" --> ENG
-  ENG -- "say() · think() · audio" --> AG
-  AG -- "“Hello!” · {SIGN GLOSS}" --> ENG
-  ENG -- "voice" --> SPK
-  ENG -- "signs + captions" --> LCD
+  V[("Sign vocabulary<br/>24 signs + hints")] --> E2
+  L["Language choice<br/>English, Malay, Mandarin,<br/>Tamil and more"] -.-> E3
+  MIC --> E4
+  E3 -- "say() · think()" --> AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech"]
+  AG -- "voice + sign gloss" --> E4
+  E5 --> OUT["Mosaico speaker + screen<br/>the listener hears the signer,<br/>the signer reads the reply"]
 ```
 
 | Part | What it does |
