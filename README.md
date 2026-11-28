@@ -4,7 +4,7 @@ Let your hands speak.
 
 **BiCara is a small device that turns sign language into speech, and speech back into signs. You sign to its camera, Agora Conversational AI finds the words, and the device says them out loud, in any language.**
 
-![BiCara: sign to the camera, hear it spoken](docs/bicara-hero.svg)
+![BiCara on the ESP-Mosaico: a signer on screen, captioned "I am in pain"](docs/bicara-device.jpg)
 
 *"Bicara" means "to speak" in Malay. Sign 🖐 HELLO to the ESP-Mosaico, and it says "Hello!", "Helo!" or "你好".*
 
@@ -102,15 +102,15 @@ BiCara puts a sign language interpreter in a device that fits in your hand.
 ## 🏗️ Architecture Overview
 
 ```mermaid
-flowchart LR
-  subgraph Users
-    direction TB
+flowchart TB
+  subgraph Users["People"]
+    direction LR
     S["Deaf signer<br/>signs with their hands"]
     H["Hearing person<br/>speaks any language"]
   end
 
   subgraph DEV["ESP-Mosaico device"]
-    direction TB
+    direction LR
     CAM["Camera Module<br/>sees the signs"]
     MIC["Microphone<br/>hears the reply"]
   end
@@ -131,11 +131,16 @@ flowchart LR
   MIC --> E5
   V[("Sign vocabulary<br/>24 signs and hints")] --> E3
   L["Language choice<br/>English, Malay,<br/>Mandarin, Tamil"] -.-> E4
-  AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech, RTC"]
-  E4 -- "say · think" --> AG
+  E4 -- "say · think" --> AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech, RTC"]
   AG -- "voice and sign gloss" --> E5
-  E6 --> SPK["Mosaico speaker<br/>the listener hears<br/>the signer"]
-  E6 --> LCD["Mosaico screen<br/>the signer reads<br/>the reply as signs"]
+
+  subgraph OUT["Back on the ESP-Mosaico"]
+    direction LR
+    SPK["Speaker<br/>the listener hears the signer"]
+    LCD["Screen<br/>the signer reads the reply as signs"]
+  end
+  E6 --> SPK
+  E6 --> LCD
 ```
 
 | Part | What it does |
