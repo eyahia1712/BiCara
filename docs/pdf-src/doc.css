@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Archivo+Narrow:wght@500;600&family=Geist+Mono:wght@400;500&display=swap");
+@page { size: A4; margin: 0; }
+:root { --paper:#faf9f5; --paper2:#f2f0e9; --line:#dcd9d0; --ink:#111110; --ink2:#5c5a54; --ink3:#8a877e; --saffron:#ffc300; --soft:#fff3c4; --deep:#3d2e00; --amber:#b07400; --green:#0e7a4b; --red:#d93a2b; --blue:#3a6fe0; --purple:#6a4fbf; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 10.5pt/1.45 "Archivo", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 15mm 16mm 14mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6mm; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13pt; }
+.brand img { width: 22px; height: 22px; }
+.kicker, .micro { font: 500 7.5pt/1.2 "Geist Mono", monospace; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ink2); }
+.eyebrow { font: 600 8pt "Geist Mono", monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+h1.title { font-size: 34pt; font-weight: 800; letter-spacing: -1px; margin: 2mm 0 0; display: flex; align-items: baseline; gap: 12px; }
+h1.title span { font-size: 12.5pt; font-weight: 400; letter-spacing: 0; color: var(--ink2); }
+.lead { color: var(--ink2); font-size: 12pt; margin: 1mm 0 0; }
+.rule { height: 3px; margin: 4mm 0 5mm; background: linear-gradient(90deg, #ffc300 0 26%, #e34948 26% 41%, #3a6fe0 41% 72%, #0e7a4b 72% 100%); border-radius: 2px; }
+h2 { font-size: 14pt; font-weight: 700; margin: 5mm 0 2.5mm; letter-spacing: -0.2px; }
+h2 b { color: var(--amber); }
+ul.dots { margin: 0; padding: 0; list-style: none; }
+ul.dots li { position: relative; padding-left: 14px; margin: 1.2mm 0; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm 6mm; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+.item { display: flex; gap: 8px; align-items: flex-start; }
+.ico { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 13px; flex: none; }
+.item b { display: block; font-size: 10.5pt; }
+.item small { color: var(--ink2); font-size: 9pt; }
+.callout { border-left: 3px solid var(--saffron); padding: 2mm 0 2mm 4mm; margin-top: 3mm; font-size: 9.5pt; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4mm; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2.4mm 3mm; display: flex; gap: 7px; align-items: center; }
+.tile b { font-size: 9.5pt; display: block; } .tile small { font-size: 8pt; color: var(--ink2); }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; background: #fff; }
+th, td { border: 1px solid var(--line); padding: 2mm 3mm; text-align: left; vertical-align: top; }
+th { background: var(--paper2); font-weight: 600; }
+td code, .mono { font: 8.5pt "Geist Mono", monospace; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font: 7.5pt "Geist Mono", monospace; color: var(--ink2); }
+.flow { display: flex; align-items: stretch; gap: 0; }
+.node { flex: 1; text-align: center; }
+.node .tag { font: 600 7pt "Geist Mono", monospace; letter-spacing: 1.5px; color: var(--amber); height: 12px; }
+.node .box { border: 1px solid #8f86d6; background: #eeecfb; border-radius: 4px; padding: 2.2mm 1mm; margin: 1mm 0; }
+.node .box.dev { border-color: #2b2b2b; background: #f2f0e9; }
+.node .box.ag { border-color: #e0a800; background: var(--soft); }
+.node .box.out { border-color: var(--green); background: #e6f4ec; }
+.node b { font-size: 9pt; display: block; } .node small { font-size: 7.5pt; color: var(--ink2); }
+.arrow { width: 14px; display: grid; place-items: center; color: var(--ink); font-size: 11pt; }
+.chip { display: inline-block; font: 7.5pt "Geist Mono", monospace; background: var(--paper2); border: 1px solid var(--line); border-radius: 4px; padding: 0.6mm 2mm; margin: 0 1mm 1mm 0; }
+.tagpill { display: inline-block; font: 600 7pt "Geist Mono", monospace; letter-spacing: 1.5px; padding: 0.8mm 2mm; border-radius: 3px; color: #fff; }
+/* proposal: tighter so each page fits A4 */
+body.tight { font-size: 9.4pt; }
+body.tight .page { padding: 12mm 15mm 13mm; }
+body.tight h2 { font-size: 12.5pt; margin: 3.2mm 0 1.8mm; }
+body.tight .rule { margin: 3mm 0 2mm; }
+body.tight h1.title { font-size: 30pt; }
+body.tight .hero-svg { height: 50mm; width: 100%; }
+body.tight .arch-svg { height: 68mm; width: 100%; }
+body.tight ul.dots li { margin: .7mm 0; }
+body.tight th, body.tight td { padding: 1.3mm 2.4mm; font-size: 8.4pt; }
+body.tight .tile { padding: 1.6mm 2.4mm; }
+body.tight .card { padding: 3mm; }
+body.tight .node .box { padding: 1.6mm 1mm; }
+body.tight .callout { margin-top: 2mm; padding: 1.5mm 0 1.5mm 4mm; }
+body.tight .item small { font-size: 8.5pt; }
