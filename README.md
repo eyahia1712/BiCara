@@ -16,6 +16,8 @@ Let your hands speak.
 |---|---|
 | 💻 **GitHub Repository** | **[github.com/eyahia1712/BiCara](https://github.com/eyahia1712/BiCara)** |
 | 🎬 **Demo Video** | **[Watch the 2-minute demo](#)** |
+| 📄 **Proposal (PDF)** | **[BiCara proposal: architecture + Agora evidence](docs/BiCara-Proposal.pdf)** |
+| 👥 **Team Profile (PDF)** | **[The Minions team profile](docs/BiCara-Team-Profile.pdf)** |
 | 🏗️ **Architecture Overview** | **[See the architecture](#architecture)** |
 | 🎙️ **Agora Explanation** | **[How we use Agora](#agora)** |
 
