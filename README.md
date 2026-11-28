@@ -8,6 +8,12 @@ Let your hands speak.
 
 *"Bicara" means "to speak" in Malay. Sign 🖐 HELLO to the ESP-Mosaico, and it says "Hello!", "Helo!" or "你好".*
 
+### 🎬 Watch the demo
+
+[![BiCara demo video](https://img.youtube.com/vi/EgpPdyGZdf8/hqdefault.jpg)](https://www.youtube.com/watch?v=EgpPdyGZdf8)
+
+**[▶ Watch BiCara on YouTube](https://www.youtube.com/watch?v=EgpPdyGZdf8)**
+
 ---
 
 ## 🔗 Links
