@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiCara</title>
+  <link rel="icon" href="logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><a class="logo" href="/bridge.html">BiCara<span class="mark">›</span></a>
+      <span class="micro tag">Sign trainer</span></div>
+    <div class="pills">
+      <span class="pill" id="pill-agora">Agora: off</span>
+      <span class="pill" id="pill-device">Mosaico: …</span>
+      <span class="pill" id="pill-cam">Camera: …</span>
+    </div>
+  </header>
+  <section class="hero dotgrid">
+    <div class="micro">Teach BiCara your own signs</div>
+    <h1>Record a sign in three seconds.</h1>
+    <p>Hold a sign in front of the camera and press Record. BiCara learns it on the spot, no data set needed.</p>
+  </section>
+
+  <section class="bar">
+    <button id="btn-session" class="primary">Start conversation</button>
+    <label>Speak signs in
+      <select id="sel-lang"></select>
+    </label>
+    <label>Camera
+      <select id="sel-cam">
+        <option value="device">ESP-Mosaico camera</option>
+        <option value="webcam">Laptop webcam</option>
+      </select>
+    </label>
+    <label>Rotate
+      <select id="sel-rot"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="chk-mic" checked /> Listen with mic</label>
+    <span id="bar-msg" class="muted"></span>
+  </section>
+
+  <main class="grid">
+    <!-- LEFT: Sign -> Voice -->
+    <section class="panel">
+      <h2>✋ Sign → 🔊 Voice <small>Deaf signer</small></h2>
+      <div class="stage">
+        <img id="cam-img" alt="Mosaico camera" crossorigin="anonymous" hidden />
+        <video id="cam-video" playsinline muted hidden></video>
+        <canvas id="cam-canvas" width="640" height="480"></canvas>
+        <div class="overlay">
+          <div id="pred" class="pred">—</div>
+          <div class="conf"><i id="conf-bar"></i></div>
+        </div>
+      </div>
+      <div class="sentence">
+        <div id="tokens" class="tokens"><span class="muted">Signs you make appear here…</span></div>
+        <div class="row">
+          <button id="btn-speak" class="primary">🔊 Speak it</button>
+          <button id="btn-undo">⌫ Undo</button>
+          <button id="btn-clear">Clear</button>
+          <label class="chk"><input type="checkbox" id="chk-auto" checked /> Auto-speak after pause</label>
+        </div>
+      </div>
+      <details class="train" open>
+        <summary>🧠 Train signs <span class="muted" id="train-sum"></span></summary>
+        <p class="muted">Pick a sign, hold it in front of the camera, press <b>Record</b> (3 s, ~40 samples). Do each sign 2× from slightly different angles.</p>
+        <div id="sign-list" class="sign-list"></div>
+        <div class="row">
+          <input id="new-sign" placeholder="Add a sign, e.g. FAMILY" maxlength="20" />
+          <button id="btn-add">+ Add</button>
+          <button id="btn-save">💾 Save model</button>
+          <button id="btn-export">Export</button>
+          <label class="file">Import<input type="file" id="file-import" accept="application/json" hidden /></label>
+        </div>
+      </details>
+    </section>
+
+    <!-- RIGHT: Voice -> Sign -->
+    <section class="panel">
+      <h2>🗣️ Voice → 🤟 Sign <small>Hearing person, any language</small></h2>
+      <div class="heard">
+        <div class="label">Heard</div>
+        <div id="heard" class="heard-text muted">Speak in any language…</div>
+      </div>
+      <div class="label">Sign output <span class="muted">(also on the ESP-Mosaico screen)</span></div>
+      <div id="sign-out" class="sign-out"><span class="muted">Signs will appear here.</span></div>
+      <div class="row">
+        <input id="type-text" placeholder="…or type a sentence in any language" />
+        <button id="btn-type">Translate</button>
+        <button id="btn-replay">↻ Replay on device</button>
+      </div>
+      <div class="label">Conversation</div>
+      <ol id="log" class="log"></ol>
+    </section>
+  </main>
+
+  <footer>Team The Minions · Physical AI Hackathon Malaysia 2026 · Agora Conversational AI · ESP-Mosaico</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/agora-rtc-sdk-ng@4.23.4/AgoraRTC_N-production.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
