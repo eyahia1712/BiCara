@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BiCara Agora Evidence</title><link rel="stylesheet" href="doc.css">
+<style>
+pre { margin: 0; background: #111110; color: #f2f0e9; border-radius: 8px; padding: 3mm 3.5mm; font: 7.6pt/1.5 "Geist Mono", monospace; white-space: pre-wrap; }
+pre .c { color: #8a877e; } pre .k { color: #ffc300; } pre .s { color: #9fd8b5; }
+.log { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2.5mm 3.5mm; font: 7.8pt/1.6 "Geist Mono", monospace; }
+.log b { color: var(--green); font-weight: 500; }
+.step { display: grid; grid-template-columns: 9mm 1fr 18mm; gap: 3mm; align-items: center; padding: 1.6mm 0; border-bottom: 1px dashed var(--line); font-size: 9pt; }
+.step .n { width: 7mm; height: 7mm; border-radius: 50%; background: var(--saffron); display: grid; place-items: center; font-weight: 700; font-size: 8.5pt; }
+.step .n.a { background: #111110; color: #ffc300; }
+.step .t { font: 8pt "Geist Mono", monospace; color: var(--ink2); text-align: right; }
+.big { font-size: 22pt; font-weight: 800; letter-spacing: -0.5px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 3mm; }
+.stat small { display: block; color: var(--ink2); font-size: 8.5pt; }
+</style></head>
+<body class="tight">
+<!-- ============================ PAGE 1 ============================ -->
+<section class="page">
+  <div class="head"><div class="brand"><img src="../logo.svg" alt="">BiCara</div><div class="kicker">Physical AI Hackathon 2026 · Agora Evidence · Social Impact</div></div>
+  <div class="eyebrow">Agora evidence</div>
+  <h1 class="title">Agora in BiCara <span>How Agora carries every word, from a sign to a voice and back.</span></h1>
+  <div class="rule"></div>
+
+  <h2><b>1.</b> Agora products we use</h2>
+  <div class="grid4">
+    <div class="tile"><span>🎙️</span><div><b>Conversational AI Engine</b><small>one agent per session</small></div></div>
+    <div class="tile"><span>🧩</span><div><b>Agora Agents SDK</b><small>agora-agents (Node.js)</small></div></div>
+    <div class="tile"><span>👂</span><div><b>Speech to text</b><small>Deepgram nova-3, multilingual</small></div></div>
+    <div class="tile"><span>🧠</span><div><b>LLM</b><small>GPT-4o-mini, Agora-managed</small></div></div>
+    <div class="tile"><span>👄</span><div><b>Text to speech</b><small>OpenAI TTS, Agora-managed</small></div></div>
+    <div class="tile"><span>📡</span><div><b>RTC Web SDK</b><small>agora-rtc-sdk-ng 4.23</small></div></div>
+    <div class="tile"><span>💬</span><div><b>RTC data stream</b><small>live transcripts</small></div></div>
+    <div class="tile"><span>🔑</span><div><b>Agora Console</b><small>App ID + certificate, tokens</small></div></div>
+  </div>
+
+  <h2><b>2.</b> Where Agora sits</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="node"><div class="tag">DEVICE</div><div class="box dev"><b>Mosaico camera</b><small>sees HELLO</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">CODE</div><div class="box"><b>Sign recogniser</b><small>24 signs</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">AGORA</div><div class="box ag"><b>say · think</b><small>agent + LLM</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">AGORA</div><div class="box ag"><b>TTS + RTC</b><small>voice in channel</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">DEVICE</div><div class="box out"><b>Mosaico speaker</b><small>“Hello!”</small></div></div>
+    </div>
+    <div class="flow" style="margin-top:3mm">
+      <div class="node"><div class="tag">DEVICE</div><div class="box dev"><b>Mosaico mic</b><small>“Nama saya Aisyah”</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">AGORA</div><div class="box ag"><b>RTC</b><small>published audio</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">AGORA</div><div class="box ag"><b>STT</b><small>any language</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">AGORA</div><div class="box ag"><b>LLM</b><small>{MY NAME FS-AISYAH}</small></div></div><div class="arrow">→</div>
+      <div class="node"><div class="tag">DEVICE</div><div class="box out"><b>Mosaico screen</b><small>signs + caption</small></div></div>
+    </div>
+  </div>
+  <p class="micro" style="letter-spacing:.4px;text-transform:none;margin:2mm 0 0">Yellow boxes are Agora. Without Agora the device can see a sign, but cannot say it, in any language, to anyone.</p>
+
+  <h2><b>3.</b> One sign, step by step</h2>
+  <div class="card" style="padding:1mm 4mm">
+    <div class="step"><div class="n">1</div><div><b>Sign recognised</b> on a Mosaico camera frame: <span class="mono">HELLO</span></div><div class="t">0.00 s</div></div>
+    <div class="step"><div class="n a">2</div><div><b>Agora agent</b> receives it: <span class="mono">session.say("Hello!")</span> (instant) or <span class="mono">session.think(...)</span> (sentence)</div><div class="t">agent</div></div>
+    <div class="step"><div class="n a">3</div><div><b>Agora TTS</b> speaks into the RTC channel; transcript arrives on the data stream</div><div class="t">TTS</div></div>
+    <div class="step"><div class="n a">4</div><div><b>RTC frames</b> tapped with <span class="mono">setAudioFrameCallback</span>, resampled to 16 kHz</div><div class="t">RTC</div></div>
+    <div class="step" style="border:0"><div class="n">5</div><div><b>Mosaico speaker</b> plays “Hello!”; the screen shows <i>Spoken (English)</i></div><div class="t"><b>0.68 s</b></div></div>
+  </div>
+
+  <h2><b>4.</b> Measured with Agora</h2>
+  <div class="grid4">
+    <div class="stat"><div class="big">0.68 s</div><small>sign → first Agora voice at the device</small></div>
+    <div class="stat"><div class="big">2</div><small>directions: sign → voice, voice → sign</small></div>
+    <div class="stat"><div class="big">9</div><small>spoken languages offered (EN, MS tested live)</small></div>
+    <div class="stat"><div class="big">0</div><small>vendor keys: STT, LLM and TTS are Agora-managed</small></div>
+  </div>
+
+  <div class="foot"><span>Physical AI Hackathon Malaysia 2026 · The Minions · Agora Evidence</span><span>1</span></div>
+</section>
+
+<!-- ============================ PAGE 2 ============================ -->
+<section class="page">
+  <div class="head"><div class="brand"><img src="../logo.svg" alt="">BiCara</div><div class="kicker">Physical AI Hackathon 2026 · Agora Evidence · Social Impact</div></div>
+
+  <h2 style="margin-top:0"><b>5.</b> Evidence from our build</h2>
+  <table>
+    <tr><th style="width:26%">What we did with Agora</th><th style="width:34%">Agora API</th><th>Output from our server logs (28 Nov 2026)</th></tr>
+    <tr><td>Started a Conversational AI agent</td><td class="mono">agent.createSession().start()</td><td class="mono">[agent] running A46AV69AV69VW53KC69NH34TT37AF59J</td></tr>
+    <tr><td>Signs → English sentence</td><td class="mono">session.think()</td><td class="mono">[speak] en HELLO THANK YOU → “Hello, thank you!”</td></tr>
+    <tr><td>Signs → Malay sentence</td><td class="mono">session.think()</td><td class="mono">[speak] ms YES THANK YOU → “Ya, terima kasih.”</td></tr>
+    <tr><td>One sign, instant phrase</td><td class="mono">session.say()</td><td class="mono">WATER → “I need some water, please.”</td></tr>
+    <tr><td>Voice → sign gloss (silent)</td><td class="mono">STT + LLM + skipPatterns</td><td class="mono">{HELLO NAME FS-AISYAH}</td></tr>
+    <tr><td>Agent voice → Mosaico speaker</td><td class="mono">setAudioFrameCallback</td><td class="mono">speaker bytes this test: 69564 (~2 s)</td></tr>
+    <tr><td>Live captions</td><td class="mono">RTC data stream</td><td class="mono">assistant.transcription · user.transcription</td></tr>
+  </table>
+
+  <h2><b>6.</b> The code that calls Agora</h2>
+  <div class="grid2" style="gap:4mm">
+<pre><span class="c">// server.js · start the agent (Agora-managed models)</span>
+<span class="k">const</span> agent = <span class="k">new</span> Agent({ client,
+  parameters: { data_channel: <span class="s">'datastream'</span> } })
+ .withStt(<span class="k">new</span> DeepgramSTT({ model: <span class="s">'nova-3'</span>,
+   language: <span class="s">'multi'</span> }))
+ .withLlm(<span class="k">new</span> OpenAI({ model: <span class="s">'gpt-4o-mini'</span>,
+   systemMessages: [...] }))
+ .withTts(<span class="k">new</span> OpenAITTS({ model: <span class="s">'tts-1'</span>,
+   voice: <span class="s">'nova'</span>, speed: 1.15,
+   skipPatterns: [1,2,3,4,5] }));
+session = agent.createSession({ channel,
+  agentUid: <span class="s">'1000'</span>, remoteUids: [<span class="s">'2000'</span>] });
+<span class="k">await</span> session.start();</pre>
+<pre><span class="c">// server.js · a sign reaches Agora</span>
+<span class="k">await</span> session.say(<span class="s">'I need some water, please.'</span>);
+<span class="k">await</span> session.think(
+  <span class="s">'[SIGN->VOICE lang=Bahasa Melayu] YES THANK YOU'</span>);
+
+<span class="c">// bridge.js · Agora voice -> Mosaico speaker</span>
+client.on(<span class="s">'user-published'</span>, <span class="k">async</span> (user, type) => {
+  <span class="k">await</span> client.subscribe(user, type);
+  user.audioTrack.setAudioFrameCallback((buf) => {
+    <span class="c">// 48 kHz -> 16 kHz, then USB to the device</span>
+    spkWs.send(resample(buf.getChannelData(0)));
+  }, 2048);
+});
+<span class="c">// Mosaico mic -> Agora (custom audio track)</span>
+client.publish(AgoraRTC.createCustomAudioTrack(
+  { mediaStreamTrack: deviceMic }));</pre>
+  </div>
+
+  <h2><b>7.</b> Live log excerpt</h2>
+  <div class="log">
+    [agent] starting in bicara-1795844193773<br>
+    [agent] <b>running</b> A46AJ74MT88YH63LT35KJ54NE77RF28P<br>
+    [ws] connect /ws/mic &nbsp;·&nbsp; [ws] connect /ws/speaker<br>
+    [speak] en HELLO &nbsp;→&nbsp; [spoken] <b>Hello!</b><br>
+    [speak] ms YES THANK YOU &nbsp;→&nbsp; [spoken] <b>Ya, terima kasih.</b><br>
+    sign → first audio at Mosaico: <b>0.68 s</b>
+  </div>
+
+  <h2><b>8.</b> Agora project</h2>
+  <table>
+    <tr><th style="width:30%">Agora Console project</th><td>Default Project · App ID <span class="mono">e357d…090e</span> (certificate kept in <span class="mono">.env</span>, never in the repo)</td></tr>
+    <tr><th>Products enabled</th><td>RTC · Conversational AI (Agora-managed STT, LLM, TTS)</td></tr>
+    <tr><th>Tokens</th><td>RTC tokens generated on the server with <span class="mono">generateRtcToken()</span> from <span class="mono">agora-agents</span></td></tr>
+    <tr><th>Source</th><td class="mono">github.com/eyahia1712/BiCara · server.js · public/bridge.js</td></tr>
+  </table>
+
+  <div class="foot"><span>Physical AI Hackathon Malaysia 2026 · The Minions · github.com/eyahia1712/BiCara</span><span>2</span></div>
+</section>
+</body></html>
