@@ -28,7 +28,7 @@ Let your hands speak.
 | **Project** | BiCara |
 | **Team Name** | The Minions |
 | **Event** | Physical AI Hackathon Malaysia 2026 |
-| **Track** | Social Impact |
+| **Track** | Best Human-AI Experience |
 | **Team Leader** | Eya Hia |
 | **Number of Members** | 4 |
 
