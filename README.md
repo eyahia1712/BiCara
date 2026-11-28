@@ -102,45 +102,28 @@ BiCara puts a sign language interpreter in a device that fits in your hand.
 ## 🏗️ Architecture Overview
 
 ```mermaid
-flowchart TB
-  subgraph Users["People"]
-    direction LR
-    S["Deaf signer<br/>signs with their hands"]
+flowchart LR
+  subgraph Users
+    P["Deaf signer<br/>signs to the camera"]
     H["Hearing person<br/>speaks any language"]
   end
-
-  subgraph DEV["ESP-Mosaico device"]
-    direction LR
-    CAM["Camera Module<br/>sees the signs"]
-    MIC["Microphone<br/>hears the reply"]
-  end
-
-  S --> CAM
-  H --> MIC
-
+  P --> W
+  H --> W
+  W["ESP-Mosaico<br/>camera, mic,<br/>speaker, screen"] --> U["USB link<br/>video in, voice out"]
+  U --> E
+  W --> E
   subgraph E["BiCara engine"]
     direction TB
-    E1["1 · Camera frames<br/>15 per second over USB"] --> E2["2 · Hand tracking<br/>21 points on each hand"]
-    E2 --> E3["3 · Sign recogniser<br/>24 everyday signs"]
-    E3 --> E4["4 · Sign to words<br/>instant phrase or sentence"]
-    E4 --> E5["5 · Agora voice<br/>speaks in the chosen language"]
-    E5 --> E6["6 · Device output<br/>voice, signs and captions"]
+    E1["Hand tracking<br/>21 points per hand"] --> E2["Sign recogniser<br/>24 everyday signs"]
+    E2 --> E3["Sign to words<br/>instant or sentence"]
+    E3 --> E4["Agora voice<br/>chosen language"]
+    E4 --> E5["Voice to signs<br/>reply on screen"]
   end
-
-  CAM --> E1
-  MIC --> E5
-  V[("Sign vocabulary<br/>24 signs and hints")] --> E3
-  L["Language choice<br/>English, Malay,<br/>Mandarin, Tamil"] -.-> E4
-  E4 -- "say · think" --> AG["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech, RTC"]
-  AG -- "voice and sign gloss" --> E5
-
-  subgraph OUT["Back on the ESP-Mosaico"]
-    direction LR
-    SPK["Speaker<br/>the listener hears the signer"]
-    LCD["Screen<br/>the signer reads the reply as signs"]
-  end
-  E6 --> SPK
-  E6 --> LCD
+  D[("Sign vocabulary<br/>24 signs and hints")] --> E
+  L["Language choice<br/>English, Malay,<br/>Mandarin, Tamil"] --> E
+  A["Agora Conversational AI<br/>speech to text, LLM,<br/>text to speech"] -. say and think .-> E
+  R["Agora RTC<br/>mic in, voice out"] -.-> E
+  E --> O["Mosaico speaker + screen<br/>the listener hears,<br/>the signer reads"]
 ```
 
 | Part | What it does |
