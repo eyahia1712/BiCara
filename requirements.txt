@@ -1,0 +1,5 @@
+# BiCara sign recogniser (sign_worker.py)
+mediapipe>=0.10.14
+numpy
+requests
+opencv-python
